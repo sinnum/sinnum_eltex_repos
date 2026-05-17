@@ -1,0 +1,135 @@
+---------------------------2------------------------
+root@eltex-practice2-pg2-v19:~# git config --global user.name "sinnum"
+root@eltex-practice2-pg2-v19:~# git config --global user.email  "paluhinartem777@gmail.com"
+root@eltex-practice2-pg2-v19:~# git config --global init.defaultBranch main
+
+---------------------------3------------------------
+root@eltex-practice2-pg2-v19:~# apt update
+Hit:1 http://ru.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:3 http://ru.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://ru.archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+92 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@eltex-practice2-pg2-v19:~# apt install git gh
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+git is already the newest version (1:2.43.0-1ubuntu7.3).
+gh is already the newest version (2.45.0-1ubuntu0.3).
+0 upgraded, 0 newly installed, 0 to remove and 92 not upgraded.
+
+---------------------------4-----------------------
+root@eltex-practice2-pg2-v19:~# ssh-keygen -t ed25519 -f ~/.ssh/sinnum
+Generating public/private ed25519 key pair.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /root/.ssh/sinnum
+Your public key has been saved in /root/.ssh/sinnum.pub
+The key fingerprint is:
+SHA256:8Kz+4Db9L4u2U4EoGpXd/mk+cxZyNUZGudZ9B0Pxrn8 root@eltex-practice2-pg2-v19
+The key's randomart image is:
++--[ED25519 256]--+
+|     o .     o+o |
+|    o . .     *. |
+|   .  .o .   o =o|
+|  . . .+o .   *.=|
+|   o .  S. o + .+|
+|  .    .  * o  . |
+|      o. + o ..  |
+|     oo.+.= o  .E|
+|     .o+++oO.   o|
++----[SHA256]-----+
+
+----------------------------5-----------------------------
+root@eltex-practice2-pg2-v19:~#  gh auth login
+? What account do you want to log into? GitHub.com
+? What is your preferred protocol for Git operations on this host? SSH
+? Upload your SSH public key to your GitHub account? /root/.ssh/sinnum.pub
+? Title for your SSH key: eltex-practice2-pgX-vY
+? How would you like to authenticate GitHub CLI? Login with a web browser
+
+! First copy your one-time code: 11AA-E1ED
+Press Enter to open github.com in your browser...
+! Failed opening a web browser at https://github.com/login/device
+  exec: "xdg-open,x-www-browser,www-browser,wslview": executable file not found                                                      in $PATH
+  Please try entering the URL in your browser manually
+✓ Authentication complete.
+- gh config set -h github.com git_protocol ssh
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Uploaded the SSH key to your GitHub account: /root/.ssh/sinnum.pub
+✓ Logged in as sinnum
+
+------------------------------6------------------------------
+root@eltex-practice2-pg2-v19:~# gh auth setup-git --hostname github.com
+
+------------------------------7--------------------------------
+root@eltex-practice2-pg2-v19:~# gh auth status
+github.com
+  ✓ Logged in to github.com account sinnum (/root/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: ssh
+  - Token: gho_************************************
+  - Token scopes: 'admin:public_key', 'gist', 'read:org', 'repo'
+
+------------------------------8----------------------------------------
+root@eltex-practice2-pg2-v19:~#  gh repo create --public sinnum_eltex_repos
+✓ Created repository sinnum/sinnum_eltex_repos on GitHub
+  https://github.com/sinnum/sinnum_eltex_repos
+
+------------------------------9----------------------------------------
+root@eltex-practice2-pg2-v19:~# mkdir ~/sinnum_eltex_repos && cd ~/sinnum_eltex_repos
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# echo "# repos for work on Eltex practices sinnum" >> README.md
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git init
+Initialized empty Git repository in /root/sinnum_eltex_repos/.git/
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git add README.md
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git commit -m "first commit"
+[main (root-commit) f592e1c] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git branch -M main
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git remote add origin https://github.com/sinnum/sinnum_eltex_repos.git
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git status
+On branch main
+nothing to commit, working tree clean
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 254 bytes | 254.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/sinnum/sinnum_eltex_repos.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# mkdir -p module1/task1
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# mkdir module1/task2
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# mkdir module1/task3
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git add .
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   module1/task1/.gitkeep
+        new file:   module1/task2/.gitkeep
+        new file:   module1/task3/.gitkeep
+
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git commit
+[main 7c8d7a8] Add module1 directory structure  new file:   module1/task1/.gitkeep      new file:   module1/task2/.gitkeep      new file:   module1/task3/.gitkeep
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 module1/task1/.gitkeep
+ create mode 100644 module1/task2/.gitkeep
+ create mode 100644 module1/task3/.gitkeep
+root@eltex-practice2-pg2-v19:~/sinnum_eltex_repos# git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (5/5), 421 bytes | 421.00 KiB/s, done.
+Total 5 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/sinnum/sinnum_eltex_repos.git
+   f592e1c..7c8d7a8  main -> main
+

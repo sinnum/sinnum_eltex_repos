@@ -1,0 +1,6 @@
+ls -la | grep .c | wc -l
+
+cat < input.txt | sort > output.txt
+
+./sum 10 20 30 > result.txt
+
